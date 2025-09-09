@@ -1,0 +1,39 @@
+.fv-plugins-message-container {
+  margin-top: 0.3rem;
+}
+
+
+.indicator-progress {
+  display: none;
+
+  [data-kt-indicator='on'] > & {
+    display: inline-block;
+  }
+}
+
+.indicator-label {
+  [data-kt-indicator='on'] > & {
+    display: none;
+  }
+}
+
+.login-form {
+  //background: rgb(40, 138, 203);
+  //background: linear-gradient(0deg, rgba(40, 138, 203, 1) 0%, rgba(248, 153, 29, 1) 100%);
+  max-width: 75%;
+
+}
+
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  background: rgb(40, 138, 203);
+  background: linear-gradient(0deg, rgba(40, 138, 203, 1) 0%, rgba(248, 153, 29, 1) 100%);
+}
+
+@media (max-width: 992px) {
+  .login-form {
+    max-width: 90%;
+  }
+}
+

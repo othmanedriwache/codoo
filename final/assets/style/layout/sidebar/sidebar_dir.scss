@@ -1,0 +1,149 @@
+[dir=ltr] {
+  .main-sidebar {
+    left: 0;
+    border-right-color: var(--bg-sidebar-border);
+
+    .logo {
+      img {
+        margin-left: 0.15rem;
+      }
+    }
+
+    .sidebar-menu {
+      li {
+        ul.dropdown-menu {
+          li {
+            a {
+              padding-left: 40px;
+
+              &:before {
+                margin-right: 10px;
+              }
+            }
+          }
+        }
+
+        a {
+          mat-icon {
+            margin-right: 8px;
+          }
+
+          svg {
+            margin-right: 20px;
+          }
+
+          &.has-dropdown {
+            > :after {
+              right: 15px;
+            }
+          }
+
+        }
+
+        &.active {
+          .has-dropdown {
+            > :after {
+              right: 15px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .mini-sidebar .main-sidebar {
+    &:hover {
+      .sidebar-menu {
+        li {
+          a {
+            &.has-dropdown {
+              > :after {
+                right: 15px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .hide-sidebar .main-sidebar {
+    left: -230px;
+  }
+}
+
+
+[dir=rtl] {
+  .main-sidebar {
+    right: 0;
+    border-left-color: var(--bg-sidebar-border);
+
+    .logo {
+      img {
+        margin-right: 0.15rem;
+      }
+    }
+
+    .sidebar-menu {
+      li {
+        ul.dropdown-menu {
+          li {
+            a {
+              padding-right: 40px;
+
+              &:before {
+                margin-left: 10px;
+              }
+            }
+          }
+        }
+
+        a {
+          mat-icon {
+            margin-left: 8px;
+          }
+
+          svg {
+            margin-left: 20px;
+          }
+
+          &.has-dropdown {
+            > :after {
+              left: 15px;
+            }
+          }
+
+        }
+
+        &.active {
+          .has-dropdown {
+            > :after {
+              left: 15px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .mini-sidebar .main-sidebar {
+    &:hover {
+      .sidebar-menu {
+        li {
+          a {
+            &.has-dropdown {
+              > :after {
+                left: 15px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .hide-sidebar .main-sidebar {
+    right: -230px;
+  }
+
+}

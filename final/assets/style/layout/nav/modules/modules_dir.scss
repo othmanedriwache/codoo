@@ -1,0 +1,57 @@
+[dir=ltr] {
+  .navbar_modules {
+    .menu {
+      right: 0;
+    }
+
+    .menu .card {
+      .item:nth-of-type(1) {
+        border-width: 1px;
+      }
+
+      .item:nth-of-type(2) {
+        border-width: 1px;
+        border-left-width: 0;
+      }
+
+      .item:nth-of-type(3) {
+        border-width: 1px;
+        border-top-width: 0;
+      }
+
+      .item:nth-of-type(4) {
+        border-width: 1px;
+        border-left-width: 0;
+      }
+    }
+  }
+}
+
+[dir=rtl] {
+  .navbar_modules {
+    .menu {
+      left: 0;
+    }
+
+    .menu .card {
+      .item:nth-of-type(1) {
+        border-width: 1px;
+      }
+
+      .item:nth-of-type(2) {
+        border-width: 1px;
+        border-right-width: 0;
+      }
+
+      .item:nth-of-type(3) {
+        border-width: 1px;
+        border-top-width: 0;
+      }
+
+      .item:nth-of-type(4) {
+        border-width: 1px;
+        border-right-width: 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,299 @@
+@mixin hover_link {
+  background-color: var(--bg-sidebar-link-active);
+  opacity: 55;
+  color: var(--cl-sidebar-link-active);
+}
+
+@mixin animation_faceIn {
+  animation-name: mini-sidebar;
+  animation-duration: 2s;
+  animation-fill-mode: inherit;
+}
+
+@mixin before_side_bare_link {
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  content: "\f105";
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
+  background: 0 0;
+  position: absolute;
+  top: 14px;
+  transition: transform .3s ease;
+}
+
+@mixin hide_ul_sidBar {
+  padding: 0;
+  margin: 0;
+  display: none;
+  position: static;
+  float: none;
+  width: 100%;
+  box-shadow: none;
+  background-color: transparent;
+  font-size: 14px;
+  height: 100%;
+}
+
+@mixin display_ul_sidBar {
+  display: block;
+  @include animation_faceIn;
+}
+
+@mixin menu_header_style {
+  padding: 3px 15px;
+  color: var(--cl-sidebar-menu-header);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  font-weight: 600;
+  margin-top: 15px;
+  height: 100%;
+  &:first-child {
+    margin-top: 25px;
+  }
+  display: block;
+}
+
+@keyframes mini-sidebar {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+.main-sidebar {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.03);
+  position: fixed;
+  top: 0;
+  height: 100%;
+  width: 230px;
+  background-color: var(--bg-sidebar);
+  z-index: 891;
+  transition: all 1s;
+  border-left-style: solid;
+  border-left-width: 0.1px;
+
+  .logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 500;
+    font-size: 1.125rem;
+    padding-top: 0.8rem;
+    text-align: center;
+
+    span:nth-of-type(even) {
+      color: var(--cl-sidebar-logo-text1);
+    }
+
+    span:nth-of-type(odd) {
+      color: var(--cl-sidebar-logo-text2);
+    }
+
+    img {
+      height: 50px;
+      width: 50px;
+      vertical-align: middle;
+    }
+
+    span {
+      font-size: 21px;
+    }
+  }
+
+  .sidebar-menu {
+    padding: 0;
+    margin: 0;
+
+    li {
+      &.menu-header {
+        @include menu_header_style;
+      }
+
+      ul.dropdown-menu {
+        @include hide_ul_sidBar;
+
+        li {
+          margin-top: 5px;
+
+          a {
+            color: var(--cl-sidebar-link);
+            height: 45px;
+            font-weight: 400;
+
+            &:before {
+              content: "\f111";
+              font-family: "Font Awesome 5 Free";
+              font-weight: 600;
+              font-style: normal;
+              display: inline-block;
+              text-align: center;
+              -webkit-font-smoothing: antialiased;
+              -moz-osx-font-smoothing: grayscale;
+              font-size: 8px;
+            }
+          }
+
+          &.active > a {
+            @include hover_link;
+            font-weight: 600;
+
+            &:before {
+              color: var(--cl-sidebar-menu-header);
+            }
+          }
+        }
+      }
+
+      a {
+        border-radius: 25px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        height: 50px;
+        padding: 0 20px;
+        width: 100%;
+        letter-spacing: .3px;
+        color: var(--cl-sidebar-link);
+        text-decoration: none;
+
+        &:hover {
+          @include hover_link;
+        }
+
+        svg {
+          fill: var(--bg-sidebar-svg);
+          text-align: center;
+        }
+
+        &.has-dropdown {
+          > :after {
+            @include before_side_bare_link;
+          }
+        }
+
+        span {
+          margin-top: 3px;
+          width: 100%;
+          pointer-events: none;
+        }
+      }
+
+      &.active {
+        svg {
+          fill: var(--bg-sidebar-active);
+        }
+
+        &.single-link {
+          margin-top: 3px;
+          margin-bottom: 3px;
+          border-radius: 25px;
+          @include hover_link;
+
+          a {
+            color: var(--cl-sidebar-link-active);
+          }
+        }
+
+        .has-dropdown {
+          > :after {
+            transform: rotate(90deg);
+          }
+        }
+
+        > ul.dropdown-menu {
+          @include display_ul_sidBar;
+        }
+      }
+    }
+  }
+
+}
+
+.mini-sidebar .main-sidebar {
+  width: 65px;
+  -webkit-transition: width .7s ease-in-out;
+  -moz-transition: width .7s ease-in-out;
+  -o-transition: width .7s ease-in-out;
+  transition: width 0.7s ease-in-out;
+
+  .logo span {
+    display: none;
+  }
+
+  .sidebar-menu {
+    li {
+      &.menu-header {
+        padding: 0;
+        font-size: 0;
+        height: 0px;
+      }
+
+      ul.dropdown-menu {
+        @include hide_ul_sidBar;
+      }
+
+      a {
+        span {
+          display: none;
+        }
+
+        &.has-dropdown {
+          > :after {
+            content: "";
+          }
+        }
+      }
+    }
+  }
+
+  &:hover {
+    .logo span {
+      display: inline-block;
+      @include animation_faceIn;
+    }
+
+    width: 230px;
+
+    .sidebar-menu {
+      @include animation_faceIn;
+
+      li {
+        &.menu-header {
+          @include menu_header_style;
+        }
+
+        &.active {
+          > ul.dropdown-menu {
+            @include display_ul_sidBar;
+          }
+        }
+
+        a {
+          span {
+            margin-top: 3px;
+            width: 100%;
+            display: block;
+          }
+
+          &.has-dropdown {
+            > :after {
+              @include before_side_bare_link;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@import "sidebar_dir";

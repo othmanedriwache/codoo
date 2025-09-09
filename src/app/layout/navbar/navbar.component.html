@@ -1,0 +1,33 @@
+<nav [ngClass]="{'navbar-rotate': loaderService.isLoading | async}" class="header-navbar  navbar-light navbar-shadow ">
+  <div class="navbar-container ">
+    <div class="flex justify-content-between flex-wrap card-container purple-container">
+      <div class="flex align-items-center justify-content-center w-4rem h-4rem navbar-size">
+        <app-toggel-sidebar></app-toggel-sidebar>
+      </div>
+      <div class="flex align-items-center justify-content-center w-4rem h-4rem navbar-size">
+        <ng-container *ngIf="(_themeColor$ | async) as themeColor; else blackLogo">
+          <a [routerLink]="'/'" class="d-md-block d-lg-none">
+            <ng-container
+              [ngTemplateOutlet]='(themeColor != "theme-main" && themeColor != "theme-light"  ) ?withLogo : blackLogo'>
+            </ng-container>
+          </a>
+        </ng-container>
+
+      </div>
+      <div class="flex align-items-center justify-content-end navbar-size">
+        <app-navbar-modules></app-navbar-modules>
+        <app-theme-color></app-theme-color>
+        <app-user class="ml-2 mr-2"></app-user>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<ng-template #withLogo>
+  <img class="icon-size-10 " src="assets/images/logo/white/6.png"/>
+</ng-template>
+
+<ng-template #blackLogo>
+  <img class="icon-size-10 " src="assets/images/logo/black/6.png"/>
+</ng-template>

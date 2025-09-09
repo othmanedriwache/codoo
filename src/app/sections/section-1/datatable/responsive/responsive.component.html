@@ -1,0 +1,59 @@
+<p-table [tableStyle]="{'min-width': '50rem'}" [value]="products" id="tableRefresh">
+  <ng-template pTemplate="caption">
+    {{'GLOBAL.DEFAULT' | translate}}
+  </ng-template>
+  <ng-template let-columns pTemplate="header">
+    <tr>
+      <th>{{'GLOBAL.NAME' | translate}}</th>
+      <th>{{'GLOBAL.PRICE' | translate}}</th>
+      <th>{{'GLOBAL.CATEGORY' | translate}}</th>
+      <th>{{'GLOBAL.QUANTITY' | translate}}</th>
+      <th>{{'GLOBAL.STATUS' | translate}}</th>
+      <th>{{'GLOBAL.REVIEWS' | translate}}</th>
+    </tr>
+  </ng-template>
+  <ng-template let-columns="columns" let-product pTemplate="body">
+    <tr>
+      <td>{{product.name}}</td>
+      <td>{{product.price | currency:'USD'}}</td>
+      <td>{{product.category}}</td>
+      <td>{{product.quantity}}</td>
+      <td><span
+        [class]="'product-badge status-' + (product.inventoryStatus ? product.inventoryStatus.toLowerCase() : '')">{{product.inventoryStatus}}</span>
+      </td>
+      <td>
+        <p-rating [cancel]="false" [ngModel]="product.rating" [readonly]="true"></p-rating>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-table [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}" [value]="products" responsiveLayout="stack">
+  <ng-template pTemplate="caption">
+    {{'GLOBAL.STACK' | translate}}
+  </ng-template>
+  <ng-template let-columns pTemplate="header">
+    <tr>
+      <th>{{'GLOBAL.NAME' | translate}}</th>
+      <th>{{'GLOBAL.PRICE' | translate}}</th>
+      <th>{{'GLOBAL.CATEGORY' | translate}}</th>
+      <th>{{'GLOBAL.QUANTITY' | translate}}</th>
+      <th>{{'GLOBAL.STATUS' | translate}}</th>
+      <th>{{'GLOBAL.REVIEWS' | translate}}</th>
+    </tr>
+  </ng-template>
+  <ng-template let-columns="columns" let-product pTemplate="body">
+    <tr>
+      <td><span class="p-column-title">{{'GLOBAL.NAME' | translate}}</span>{{product.name}}</td>
+      <td><span class="p-column-title">{{'GLOBAL.PRICE' | translate}}</span>{{product.price | currency:'USD'}}</td>
+      <td><span class="p-column-title">{{'GLOBAL.CATEGORY' | translate}}</span>{{product.category}}</td>
+      <td><span class="p-column-title">{{'GLOBAL.QUANTITY' | translate}}</span>{{product.quantity}}</td>
+      <td><span class="p-column-title">{{'GLOBAL.STATUS' | translate}}</span><span
+        [class]="'product-badge status-' + (product.inventoryStatus ? product.inventoryStatus.toLowerCase() : '')">{{product.inventoryStatus}}</span>
+      </td>
+      <td><span class="p-column-title">{{'GLOBAL.REVIEWS' | translate}}</span>
+        <p-rating [cancel]="false" [ngModel]="product.rating" [readonly]="true"></p-rating>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

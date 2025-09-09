@@ -1,0 +1,34 @@
+<translation-select-section
+  (datatableData)="setDatatableData($event)"
+  (selectedSection)="setSelectedSection($event)"
+  (selectedSectionStructure)="setSelectedSectionStructure($event)"
+  [sections]="sections">
+</translation-select-section>
+
+<manage-section
+  (refreshDatatable)="refreshDatatable($event)"
+  [sections]="sections"
+  [selectedSection]="selectedSection">
+</manage-section>
+
+
+<add-phrase
+  (addPhraseToDatatable)="addPhraseToDatatable($event)"
+  [selectedSection]="selectedSection">
+</add-phrase>
+
+
+<export-language
+  [language]="language">
+</export-language>
+
+<translation-list
+  [datatableData]="datatableData"
+  [language]="language"
+  [selectedSectionStructure]="selectedSectionStructure"
+  [selectedSection]="selectedSection">
+</translation-list>
+
+
+
+

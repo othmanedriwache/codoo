@@ -1,0 +1,10 @@
+<div>
+
+  <button (click)="copySelectedIconCode()" *ngIf=copy class="p-button-secondary p-button-rounded g-float-right "
+          pButton type="button"> Copier
+  </button>
+  <div
+    #editor
+    [style]="editorStyle()">
+  </div>
+</div>

@@ -1,0 +1,137 @@
+<div class="content-section implementation p-fluid">
+  <p-toast></p-toast>
+
+  <div class="card">
+    <h5>{{'GLOBAL.CELL_EDITING' | translate}}</h5>
+    <p-table [tableStyle]="{'min-width': '50rem'}" [value]="products1" dataKey="id" id="tableRefresh">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>{{'GLOBAL.CODE' | translate}}</th>
+          <th>{{'GLOBAL.NAME' | translate}}</th>
+          <th>{{'GLOBAL.STATUS' | translate}}</th>
+          <th>{{'GLOBAL.PRICE' | translate}}</th>
+        </tr>
+      </ng-template>
+      <ng-template let-editing="editing" let-product pTemplate="body">
+        <tr>
+          <td [pEditableColumn]="product.code" pEditableColumnField="code">
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <input [(ngModel)]="product.code" pInputText type="text">
+              </ng-template>
+              <ng-template pTemplate="output">
+                {{product.code}}
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td [pEditableColumn]="product.name" pEditableColumnField="name">
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <input [(ngModel)]="product.name" pInputText required type="text">
+              </ng-template>
+              <ng-template pTemplate="output">
+                {{product.name}}
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td [pEditableColumn]="product.inventoryStatus" pEditableColumnField="inventoryStatus">
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <input [(ngModel)]="product.inventoryStatus" pInputText>
+              </ng-template>
+              <ng-template pTemplate="output">
+                {{product.inventoryStatus}}
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td [pEditableColumn]="product.price" pEditableColumnField="price">
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <input [(ngModel)]="product.price" pInputText type="text">
+              </ng-template>
+              <ng-template pTemplate="output">
+                {{product.price | currency: 'USD'}}
+              </ng-template>
+            </p-cellEditor>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <div class="card">
+    <h5>{{'GLOBAL.ROW_EDITING' | translate}}</h5>
+    <p-table [tableStyle]="{'min-width': '50rem'}" [value]="products2" dataKey="id" editMode="row">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>{{'GLOBAL.CODE' | translate}}</th>
+          <th>{{'GLOBAL.NAME' | translate}}</th>
+          <th>{{'GLOBAL.STATUS' | translate}}</th>
+          <th>{{'GLOBAL.PRICE' | translate}}</th>
+          <th style="width:20%"></th>
+        </tr>
+      </ng-template>
+      <ng-template let-editing="editing" let-product let-ri="rowIndex" pTemplate="body">
+        <tr [pEditableRow]="product">
+          <td>
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <input [(ngModel)]="product.code" pInputText type="text">
+              </ng-template>
+              <ng-template pTemplate="output">
+                {{product.code}}
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td>
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <input [(ngModel)]="product.name" pInputText required type="text">
+              </ng-template>
+              <ng-template pTemplate="output">
+                {{product.name}}
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td>
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <p-dropdown [(ngModel)]="product.inventoryStatus" [options]="statuses" [style]="{'width':'100%'}"
+                            appendTo="body"></p-dropdown>
+              </ng-template>
+              <ng-template pTemplate="output">
+                {{product.inventoryStatus}}
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td>
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <input [(ngModel)]="product.price" pInputText type="text">
+              </ng-template>
+              <ng-template pTemplate="output">
+                {{product.price | currency: 'USD'}}
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td>
+            <div class="flex align-items-center justify-content-center gap-2">
+              <button (click)="onRowEditInit(product)" *ngIf="!editing" class="p-button-rounded p-button-text"
+                      icon="pi pi-pencil" pButton pInitEditableRow
+                      pRipple type="button"></button>
+              <button (click)="onRowEditSave(product)" *ngIf="editing"
+                      class="p-button-rounded p-button-text p-button-success mr-2" icon="pi pi-check" pButton pRipple
+                      pSaveEditableRow
+                      type="button"></button>
+              <button (click)="onRowEditCancel(product, ri)" *ngIf="editing"
+                      class="p-button-rounded p-button-text p-button-danger" icon="pi pi-times" pButton
+                      pCancelEditableRow
+                      pRipple
+                      type="button"></button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

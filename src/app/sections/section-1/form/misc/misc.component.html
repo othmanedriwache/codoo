@@ -1,0 +1,149 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="card">
+      <h5 translate="SECTION_1.COMPONENTS.MISC.PROGRESS_BARE"></h5>
+      <div class="grid">
+        <div class="col">
+          <span id="tableProgressBar" style="display: none"></span>
+          <p-progressBar [showValue]="true" [value]="value"></p-progressBar>
+        </div>
+        <div class="col">
+          <p-progressBar [showValue]="false" [value]="50"></p-progressBar>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 lg:col-6">
+    <div class="card">
+      <h4 translate="SECTION_1.COMPONENTS.MISC.BADGE">Badge</h4>
+      <h5 translate="SECTION_1.COMPONENTS.MISC.NUMBERS">Numbers</h5>
+      <div>
+        <p-badge [value]="'2'" styleClass="mr-2"></p-badge>
+        <p-badge [value]="'8'" severity="success" styleClass="mr-2"></p-badge>
+        <p-badge [value]="'4'" severity="info" styleClass="mr-2"></p-badge>
+        <p-badge [value]="'12'" severity="warning" styleClass="mr-2"></p-badge>
+        <p-badge [value]="'3'" severity="danger"></p-badge>
+      </div>
+
+      <h5 translate="SECTION_1.COMPONENTS.MISC.POSITIONED_BADGE"></h5>
+      <i class="pi pi-bell mr-4 p-text-secondary" pBadge style="font-size: 2rem" value="2"></i>
+      <i [value]="'10+'" class="pi pi-calendar mr-4 p-text-secondary" pBadge severity="danger"
+         style="font-size: 2rem"></i>
+      <i class="pi pi-envelope p-text-secondary" pBadge severity="danger" style="font-size: 2rem"></i>
+
+
+      <h5 translate="SECTION_1.COMPONENTS.MISC.INLINE_BUTTON_BADGE"></h5>
+      <p-button badge="8" label="{{'GLOBAL.EMAILS'|translate}}" styleClass="mr-2"></p-button>
+      <p-button badge="8" badgeClass="p-badge-danger" icon="pi pi-users" label="{{'GLOBAL.MESSAGES'|translate}}"
+                styleClass="p-button-warning"></p-button>
+
+      <h5 translate="SECTION_1.COMPONENTS.MISC.SIZES"></h5>
+      <div>
+        <p-badge [value]="'2'" styleClass="mr-2"></p-badge>
+        <p-badge [value]="'4'" severity="warning" size="large" styleClass="mr-2"></p-badge>
+        <p-badge [value]="'6'" severity="success" size="xlarge" styleClass="mr-2"></p-badge>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 translate="SECTION_1.COMPONENTS.MISC.AVATAR"></h4>
+
+
+      <h5 translate="SECTION_1.COMPONENTS.MISC.LABEL_CIRCLE"></h5>
+      <p-avatar label="P" shape="circle" size="xlarge" styleClass="mr-2"></p-avatar>
+      <p-avatar [style]="{'background-color':'#2196F3', 'color': '#ffffff'}" label="V" shape="circle" size="large"
+                styleClass="mr-2"></p-avatar>
+      <p-avatar [style]="{'background-color': '#9c27b0', 'color': '#ffffff'}" label="U" shape="circle"
+                styleClass="mr-2"></p-avatar>
+
+      <h5 translate="SECTION_1.COMPONENTS.MISC.ICON_BADGE"></h5>
+      <p-avatar icon="pi pi-user" pBadge severity="success" size="xlarge" styleClass="mr-2" value="4"></p-avatar>
+    </div>
+
+    <div class="card">
+      <h4 translate="SECTION_1.COMPONENTS.MISC.SCROLLTOP"></h4>
+      <p-scrollPanel [style]="{width: '250px', height: '200px'}">
+        <p translate="GLOBAL.LOREM"></p>
+        <p-scrollTop [threshold]="100" icon="pi pi-arrow-up" styleClass="custom-scrolltop"
+                     target="parent"></p-scrollTop>
+      </p-scrollPanel>
+    </div>
+  </div>
+  <div class="col-12 lg:col-6">
+    <div class="card">
+      <h4 translate="SECTION_1.COMPONENTS.MISC.TAG"></h4>
+      <h5 translate="SECTION_1.COMPONENTS.MISC.TAG"></h5>
+      <p-tag styleClass="mr-2" value="{{'GLOBAL.PRIMARY'|translate}}"></p-tag>
+      <p-tag severity="success" styleClass="mr-2" value="{{'GLOBAL.SUCCESS'|translate}}"></p-tag>
+      <p-tag severity="info" styleClass="mr-2" value="{{'GLOBAL.INFO'|translate}}"></p-tag>
+      <p-tag severity="warning" styleClass="mr-2" value="{{'GLOBAL.WARNING'|translate}}"></p-tag>
+      <p-tag severity="danger" value="{{'GLOBAL.DANGER'|translate}}"></p-tag>
+
+      <h5 translate="SECTION_1.COMPONENTS.MISC.PILLS"></h5>
+      <p-tag [rounded]="true" styleClass="mr-2" value="{{'GLOBAL.PRIMARY'|translate}}"></p-tag>
+      <p-tag [rounded]="true" severity="success" styleClass="mr-2" value="{{'GLOBAL.SUCCESS'|translate}}"></p-tag>
+      <p-tag [rounded]="true" severity="info" styleClass="mr-2" value="{{'GLOBAL.INFO'|translate}}"></p-tag>
+      <p-tag [rounded]="true" severity="warning" styleClass="mr-2" value="{{'GLOBAL.WARNING'|translate}}"></p-tag>
+      <p-tag [rounded]="true" severity="danger" value="{{'GLOBAL.DANGER'|translate}}"></p-tag>
+
+      <h5 translate="GLOBAL.ICONS"></h5>
+      <p-tag icon="pi pi-user" styleClass="mr-2" value="{{'GLOBAL.PRIMARY'|translate}}"></p-tag>
+      <p-tag icon="pi pi-check" severity="success" styleClass="mr-2" value="{{'GLOBAL.SUCCESS'|translate}}"></p-tag>
+      <p-tag icon="pi pi-info-circle" severity="info" styleClass="mr-2" value="{{'GLOBAL.INFO'|translate}}"></p-tag>
+      <p-tag con="pi pi-exclamation-triangle" severity="warning" styleClass="mr-2"
+             value="{{'GLOBAL.WARNING'|translate}}"></p-tag>
+      <p-tag icon="pi pi-times" severity="danger" value="{{'GLOBAL.DANGER'|translate}}"></p-tag>
+    </div>
+
+    <div class="card">
+      <h4 translate="SECTION_1.COMPONENTS.MISC.CHIP"></h4>
+      <h5 translate="SECTION_1.COMPONENTS.MISC.BASIC"></h5>
+      <div class="flex align-items-center flex-column sm:flex-row">
+        <p-chip label="{{'GLOBAL.ACTION'|translate}}" styleClass="m-1"></p-chip>
+        <p-chip label="Comedy" styleClass="m-1"></p-chip>
+        <p-chip label="Mystery" styleClass="m-1"></p-chip>
+        <p-chip [removable]="true" label="Thriller" styleClass="m-1"></p-chip>
+      </div>
+
+      <h5 translate="GLOBAL.ICON"></h5>
+      <div class="flex align-items-center flex-column sm:flex-row">
+        <p-chip icon="pi pi-apple" label="Apple" styleClass="m-1"></p-chip>
+        <p-chip icon="pi pi-facebook" label="Facebook" styleClass="m-1"></p-chip>
+        <p-chip icon="pi pi-google" label="Google" styleClass="m-1"></p-chip>
+        <p-chip [removable]="true" icon="pi pi-microsoft" label="Microsoft" styleClass="m-1"></p-chip>
+      </div>
+
+      <h5 translate="SECTION_1.COMPONENTS.MISC.IMAGE"></h5>
+      <div class="flex align-items-center flex-column sm:flex-row">
+        <p-chip image="assets/images/img.jpg" label="{{'GLOBAL_SETTINGS.AUTHOR'|translate}}" styleClass="m-1"></p-chip>
+        <p-chip [removable]="true" image="assets/images/img.jpg" label="{{'GLOBAL_SETTINGS.AUTHOR'|translate}}"
+                styleClass="m-1"></p-chip>
+      </div>
+
+      <h5 translate="SECTION_1.COMPONENTS.MISC.STYLING"></h5>
+      <div class="flex align-items-center flex-column sm:flex-row">
+        <p-chip label="{{'GLOBAL.ACTION'|translate}}" styleClass="m-1 custom-chip"></p-chip>
+        <p-chip label="Comedy" styleClass="m-1 custom-chip"></p-chip>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 translate="SECTION_1.COMPONENTS.MISC.SKELETON"></h4>
+      <div class="border-round border-1 surface-border p-4">
+        <div class="flex mb-3">
+          <p-skeleton shape="circle" size="4rem" styleClass="mr-2"></p-skeleton>
+          <div>
+            <p-skeleton styleClass="mb-2" width="10rem"></p-skeleton>
+            <p-skeleton styleClass="mb-2" width="5rem"></p-skeleton>
+            <p-skeleton height=".5rem"></p-skeleton>
+          </div>
+        </div>
+        <p-skeleton height="150px" width="100%"></p-skeleton>
+        <div class="flex justify-content-between mt-3">
+          <p-skeleton height="2rem" width="4rem"></p-skeleton>
+          <p-skeleton height="2rem" width="4rem"></p-skeleton>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

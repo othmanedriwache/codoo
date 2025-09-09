@@ -1,0 +1,17 @@
+<div class="navbar_modules">
+  <mat-icon (click)="toggel()" [inlineSVG]="'./assets/icons/feather/package.svg'"
+            class="mat-icon-button"></mat-icon>
+  <div [class]="active" class="menu">
+    <div class="card">
+      <div class="flex flex-wrap-reverse md:flex-wrap card-container purple-container w-18rem">
+        <a *ngFor="let module of modules" [routerLink]="[module.link]"
+           class="p-d-flex p-flex-column  cursor-pointer h-7rem w-9rem item surface-overlay text-800">
+          <mat-icon [inlineSVG]="module.svgPath" [ngClass]="'icon-size-' + module.size"
+                    class="w-9rem centre_element m-1"></mat-icon>
+          <span *ngFor="let word of getArrayAfterTranslate(module.name)" class="w-9rem centre_element "
+                style="font-weight: 600"> {{word}}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

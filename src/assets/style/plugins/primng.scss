@@ -1,0 +1,179 @@
+[dir=rtl] {
+
+  // breadcrumb style
+  .pi-chevron-right:before {
+    content: "\e900";
+  }
+
+  // datatable style
+  .p-datatable .p-datatable-tbody > tr > td {
+    text-align: right !important;
+  }
+
+  .p-datatable .p-datatable-thead > tr > th {
+    text-align: right !important;
+
+    p-sorticon {
+      float: left;
+    }
+  }
+
+  .p-paginator .p-dropdown .p-dropdown-label {
+    padding-right: 8px !important;
+  }
+
+  .pi-angle-double-left:before {
+    content: "\e92e"; //double
+  }
+
+  .pi-angle-left:before {
+    content: "\e932"; // single
+  }
+
+  .pi-angle-right:before {
+    content: "\e931"; // single
+  }
+
+  .pi-angle-double-right:before {
+    content: "\e92d"; // double
+  }
+
+  // button style
+  .p-button {
+    border-radius: 0 !important;
+  }
+
+  .p-button .p-button-icon-left {
+    margin-left: 0.5rem;
+    margin-right: 0 !important;
+  }
+
+  .p-button .p-button-icon-right {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+
+  // button with dropdown
+  .p-tieredmenu .p-menuitem-link .p-menuitem-icon {
+    margin-right: 0;
+    margin-left: 0.5rem;
+  }
+
+  // checkbox
+
+  .field-checkbox > label, .field-radiobutton > label {
+    margin-right: 0.5rem;
+    margin-left: 0;
+  }
+
+  .p-dropdown .p-dropdown-clear-icon {
+    left: 2.357rem;
+    right: inherit;
+  }
+
+
+  // multiselect
+
+  .p-multiselect-panel .p-multiselect-items .p-multiselect-item .p-checkbox {
+    margin-right: inherit;
+    margin-left: 0.5rem;
+  }
+
+  .p-multiselect-panel .p-multiselect-header {
+    padding-right: 0.5rem;
+  }
+
+  // panel
+  .p-panel .p-panel-icons-end {
+    margin-left: inherit;
+    margin-right: auto;
+  }
+
+  .p-accordion .p-accordion-header .p-accordion-header-link .p-accordion-toggle-icon {
+    margin-left: 0.5rem;
+    margin-right: inherit;
+  }
+
+  //menus
+
+  .p-menubar .p-menubar-root-list > .p-menuitem > .p-menuitem-link .p-menuitem-icon {
+    margin-left: 0.5rem;
+    margin-right: 0;
+  }
+
+  .p-menubar .p-menubar-root-list > .p-menuitem > .p-menuitem-link .p-submenu-icon {
+    margin-left: 0;
+  }
+
+  .p-menubar .p-submenu-list > .p-menuitem-active > p-menubarsub > .p-submenu-list {
+    right: 100%;
+    left: inherit;
+  }
+
+  .p-tieredmenu .p-menuitem-active > p-tieredmenusub > .p-submenu-list {
+    right: 100%;
+    left: inherit;
+  }
+
+  .p-menubar .p-menuitem-link .p-menuitem-icon {
+    margin-right: 0;
+    margin-left: 0.5rem;
+  }
+
+  .p-megamenu-vertical .p-megamenu-root-list > .p-menuitem-active > .p-megamenu-panel {
+    right: 100%;
+    left: inherit;
+  }
+
+  .p-panelmenu .p-panelmenu-content .p-menuitem .p-menuitem-link .p-menuitem-icon {
+    margin-right: 0;
+    margin-left: 0.5rem;
+  }
+
+  .p-panelmenu .p-panelmenu-header > a .p-panelmenu-icon {
+    margin-right: 0;
+    margin-left: 0.5rem;
+  }
+
+  .p-megamenu .p-megamenu-root-list > .p-menuitem > .p-menuitem-link .p-menuitem-icon {
+    margin-right: 0;
+    margin-left: 0.5rem;
+  }
+
+  .p-menu .p-menuitem-link .p-menuitem-icon {
+    margin-right: 0;
+    margin-left: 0.5rem;
+  }
+
+  .p-chip .p-chip-icon {
+    margin-right: inherit;
+    margin-left: 0.5rem;
+  }
+
+  .p-chip img {
+    margin-left: 0.5rem;
+    margin-right: -0.5rem;
+  }
+
+  .p-chip .pi-chip-remove-icon {
+    margin-right: 0.5rem;
+    margin-left: inherit;
+  }
+
+  .p-tree .p-tree-container .p-treenode .p-treenode-content .p-tree-toggler {
+    margin-left: 0.5rem;
+  }
+
+  .p-input-icon-right > i:last-of-type {
+    left: 1rem;
+    right: auto;
+  }
+}
+
+.formgroup-inline .field, .formgroup-inline .field-checkbox, .formgroup-inline .field-radiobutton {
+  margin-right: 0;
+}
+
+.p-toast {
+  z-index: 1000;
+}

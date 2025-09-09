@@ -1,0 +1,19 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="card">
+      <h5 translate="SECTION_1.COMPONENTS.FILES.ADVANCED"></h5>
+      <p-fileUpload (onUpload)="onUpload($event)" accept="image/*" name="demo[]" url="./upload.php">
+        <ng-template pTemplate="content">
+          <ul *ngIf="uploadedFiles.length">
+            <li *ngFor="let file of uploadedFiles">{{file.name}} - {{file.size}} bytes</li>
+          </ul>
+        </ng-template>
+      </p-fileUpload>
+
+      <h5 translate="SECTION_1.COMPONENTS.FILES.BASIC"></h5>
+      <p-fileUpload (onUpload)="onUpload($event)" accept="image/*"
+                    chooseLabel="{{'SECTION_1.COMPONENTS.FILES.BROWSE'| translate}}" mode="basic" name="demo[]"
+                    url="./upload.php"></p-fileUpload>
+    </div>
+  </div>
+</div>

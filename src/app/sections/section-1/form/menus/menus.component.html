@@ -1,0 +1,85 @@
+<div class="grid p-fluid">
+  <div class="col-12">
+    <div class="card card-w-title">
+      <h5 translate="SECTION_1.COMPONENTS.MENUS.MENUS_BAR"></h5>
+      <p-menubar [model]="tieredItems">
+        <ng-template pTemplate="end">
+                    <span class="p-input-icon-right">
+                        <input pInputText placeholder="{{'GLOBAL.SEARCH' | translate}}" type="text">
+                        <i class="pi pi-search"></i>
+                    </span>
+        </ng-template>
+      </p-menubar>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card card-w-title">
+      <h5 translate="SECTION_1.COMPONENTS.MENUS.BREADCRUMB"></h5>
+      <p-breadcrumb [home]="{icon: 'pi pi-home'}" [model]="breadcrumbItems"></p-breadcrumb>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card card-w-title flex flex-wrap">
+      <div class="col-12 md:col-8 h-full">
+        <h5 translate="SECTION_1.COMPONENTS.MENUS.TAB_MENU"></h5>
+        <p-tabMenu [model]="routeItems" styleClass="mb-5"></p-tabMenu>
+
+        <h5 translate="GLOBAL.STEPS"></h5>
+        <p-steps [model]="routeItems" [readonly]="false" styleClass="mt-5"></p-steps>
+      </div>
+      <div class="col-12 md:col-4 mt-5 md:mt-0">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 md:col-4">
+    <div class="card card-w-title">
+      <h5 translate="SECTION_1.COMPONENTS.MENUS.TIERED_MENU"></h5>
+      <p-tieredMenu [model]="tieredItems"></p-tieredMenu>
+    </div>
+  </div>
+
+  <div class="col-12 md:col-4">
+    <div class="card card-w-title">
+      <h5 translate="SECTION_1.COMPONENTS.MENUS.PLAIN_MENU"></h5>
+      <p-menu [model]="plainMenuItems"></p-menu>
+    </div>
+  </div>
+
+  <div class="col-12 md:col-4">
+
+    <div class="card card-w-title">
+      <h5 translate="SECTION_1.COMPONENTS.MENUS.OVERLAY_MENU"></h5>
+
+      <p-menu #menu [model]="menuItems" [popup]="true"></p-menu>
+      <button (click)="menu.toggle($event)" icon="pi pi-chevron-down" label="Options" pButton style="width:auto"
+              type="button"></button>
+    </div>
+
+    <div #anchor class="card card-w-title">
+      <h5 translate="SECTION_1.COMPONENTS.MENUS.CONTEXT_MENU"></h5>
+      <span translate="SECTION_1.COMPONENTS.MENUS.RIGHT_CLICK_TO_DISPLAY"></span>
+      <p-contextMenu [model]="menuItems" [target]="anchor"></p-contextMenu>
+    </div>
+  </div>
+
+  <div class="col-12 md:col-6">
+    <div class="card card-w-title">
+      <h5 translate="SECTION_1.COMPONENTS.MENUS.MEGA_MENU_HORIZONTAL"></h5>
+      <p-megaMenu [model]="megaMenuItems"></p-megaMenu>
+
+      <h5 translate="SECTION_1.COMPONENTS.MENUS.MEGA_MENU_VERTICAL"></h5>
+      <p-megaMenu [model]="megaMenuItems" [style]="{'width':'200px'}" orientation="vertical"></p-megaMenu>
+    </div>
+  </div>
+
+  <div class="col-12 md:col-6">
+    <div class="card card-w-title">
+      <h5 translate="SECTION_1.COMPONENTS.MENUS.PANEL_MENU"></h5>
+      <p-panelMenu [model]="panelMenuItems"></p-panelMenu>
+    </div>
+  </div>
+</div>

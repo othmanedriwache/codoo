@@ -1,0 +1,59 @@
+[dir=ltr] {
+  .user {
+    .user-img {
+      img {
+        left: 0;
+      }
+    }
+
+    .menu {
+      right: -10px;
+
+      &:before {
+        right: 28px;
+      }
+
+      ul {
+        padding-left: 10px;
+        padding-right: 10px;
+
+        li {
+          mat-icon {
+            margin-right: 10px;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+[dir=rtl] {
+  .user {
+    .user-img {
+      img {
+        right: 0;
+      }
+    }
+
+    .menu {
+      left: -10px;
+
+      &:before {
+        left: 28px;
+      }
+
+      ul {
+        padding-right: 10px;
+        padding-left: 10px;
+
+        li {
+          mat-icon {
+            margin-left: 10px;
+          }
+        }
+      }
+    }
+  }
+}
+

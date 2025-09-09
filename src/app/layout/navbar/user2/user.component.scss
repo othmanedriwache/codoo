@@ -1,0 +1,39 @@
+@mixin img_effect {
+  //background: url('img.png') !important;
+  background-size: 100% 100% !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:host ::ng-deep .p-button {
+  &:nth-child(1) {
+    display: none;
+  }
+
+  &:nth-child(2) {
+    @include img_effect;
+
+    span:nth-child(1) {
+      display: none;
+    }
+
+    &:hover, &:active, &:focus, &:focus-visible {
+      @include img_effect;
+    }
+  }
+}
+
+[dir=ltr] {
+  :host ::ng-deep .p-tieredmenu.p-tieredmenu-overlay {
+    top: 50px !important;
+    left: -155px !important;
+  }
+}
+
+[dir=rtl] {
+  :host ::ng-deep .p-tieredmenu.p-tieredmenu-overlay {
+    top: 50px !important;
+    left: 0px !important;
+  }
+}
+

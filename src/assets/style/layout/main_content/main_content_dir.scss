@@ -1,0 +1,35 @@
+[dir=ltr] {
+  .main-content {
+    padding-left: 242px;
+    padding-right: 30px;
+  }
+
+  .mini-sidebar .main-content {
+    padding-left: 78px;
+  }
+
+  @media (max-width: 1024px) {
+    .main-content {
+      padding-left: 15px;
+      padding-right: 30px;
+    }
+  }
+}
+
+[dir=rtl] {
+  .main-content {
+    padding-right: 242px;
+    padding-left: 30px;
+  }
+
+  .mini-sidebar .main-content {
+    padding-right: 78px;
+  }
+
+  @media (max-width: 1024px) {
+    .main-content {
+      padding-right: 30px;
+      padding-left: 30px;
+    }
+  }
+}

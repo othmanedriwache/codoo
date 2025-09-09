@@ -1,0 +1,147 @@
+.theme-main {
+  //sidebar //
+  --bg-sidebar: var(--gray900);
+  --bg-sidebar-border: var(--yellow600);
+  --cl-sidebar-link: var(--gray300);
+  --bg-sidebar-link-active: var(--gray800);
+  --cl-sidebar-link-active: var(--gray100);
+  --cl-sidebar-logo-text1: var(--yellow500);
+  --cl-sidebar-logo-text2: var(--gray100);
+
+  --cl-sidebar-menu-header: var(--yellow500);
+  --bg-sidebar-svg: var(--yellow600);
+  --bg-sidebar-active: var(--yellow400);
+
+  //scrollbar //
+  --bg-scrollbar: var(--yellow600);
+  --bg-navbar: var(--gray100);
+  --bg-navbar-shadow: var(--gray900);
+  --bg-navbar-user: var(--gray100);
+  --cl-navbar-user-name: var(--gray900);
+  --bg-navbar-svg: var(--gray800);
+  --bg-navbar-svg-active: var(--yellow900);
+  --cl-navbar-link: var(--gray900);
+  --cl-navbar-link-active: var(--gray900);
+  --cl-navbar-border-color: var(--gray700);
+  --cl-bg-mat-icon: var(--gray900);
+  --bg-mat-icon-hover: var(--gray600);
+  --cl-mat-icon-hover: var(--gray100);
+  --bg-default-page: var(--gray100);
+  --cl-default-page-text: var(--gray900);
+  --bg-footer: var(--gray200);
+  --cl-footer-text: var(--gray900);
+
+  //card box shadow
+  --cl-box_shadow-1: rgba(0, 0, 0, .02);
+  --cl-box_shadow-2: rgba(0, 0, 0, .05);
+  --cl-box_shadow-3: rgba(0, 0, 0, .08);
+  //global colors
+  --primary-color: var(--yellow500);
+
+  // navbar
+  --bg-navbar-modules: var(--gray100);
+  --cl-navbar-modules: var(--gray900);
+  --bg-hv-navbar-modules: var(--gray300);
+  --cl-hv-navbar-modules: var(--gray900);
+}
+
+.theme-dark {
+  //sidebar //
+  --bg-sidebar: var(--gray900);
+  --bg-sidebar-border: var(--yellow600);
+  --cl-sidebar-link: var(--gray300);
+  --bg-sidebar-link-active: var(--gray800);
+  --cl-sidebar-link-active: var(--gray100);
+  --cl-sidebar-logo-text1: var(--yellow500);
+  --cl-sidebar-logo-text2: var(--gray100);
+  --cl-sidebar-menu-header: var(--yellow500);
+  --bg-sidebar-svg: var(--yellow600);
+  --bg-sidebar-active: var(--yellow400);
+  //scrollbar //
+  --bg-scrollbar: var(--yellow600);
+
+  //navbar //
+  --bg-navbar: var(--gray900);
+  --bg-navbar-shadow: var(--gray100);
+  --bg-navbar-user: var(--gray800);
+  --cl-navbar-user-name: var(--gray100);
+  --bg-navbar-svg: var(--gray100);
+  --bg-navbar-svg-active: var(--yellow600);
+  --cl-navbar-link: var(--gray300);
+  --cl-navbar-link-active: var(--gray100);
+  --cl-navbar-border-color: var(--gray700);
+  --cl-bg-mat-icon: var(--gray100);
+  --bg-mat-icon-hover: var(--gray100);
+  --cl-mat-icon-hover: var(--gray900);
+
+  //main content//
+  --bg-default-page: var(--gray900);
+  --cl-default-page-text: var(--gray100);
+
+  //footer //
+  --bg-footer: var(--gray900);
+  --cl-footer-text: var(--gray100);
+
+  //card box shadow
+  --cl-box_shadow-1: rgb(245, 255, 250, .20);
+  --cl-box_shadow-2: rgb(245, 255, 250, .50);
+  --cl-box_shadow-3: rgb(245, 255, 250, .20);
+
+  //global colors
+  --primary-color: var(--yellow500);
+
+  // navbar
+  --bg-navbar-modules: var(--gray300);
+  --cl-navbar-modules: var(--gray900);
+  --bg-hv-navbar-modules: var(--gray600);
+  --cl-hv-navbar-modules: var(--gray900);
+}
+
+.theme-light {
+  --bg-sidebar: var(--gray100);
+  --bg-sidebar-border: var(--gray500);
+  --cl-sidebar-link: var(--gray900);
+  --bg-sidebar-link-active: var(--gray600);
+  --cl-sidebar-link-active: var(--gray100);
+  --cl-sidebar-logo-text1: var(--yellow500);
+  --cl-sidebar-logo-text2: var(--gray900);
+  --cl-sidebar-menu-header: var(--yellow800);
+  --bg-sidebar-svg: var(--yellow900);
+  --bg-sidebar-active: var(--gray900);
+  --bg-scrollbar: var(--yellow700);
+  --bg-navbar: var(--gray100);
+  --bg-navbar-shadow: var(--gray900);
+  --bg-navbar-user: var(--gray100);
+  --cl-navbar-user-name: var(--gray900);
+  --bg-navbar-svg: var(--gray800);
+  --bg-navbar-svg-active: var(--yellow900);
+  --cl-navbar-link: var(--gray900);
+  --cl-navbar-link-active: var(--gray900);
+  --cl-navbar-border-color: var(--gray700);
+  --cl-bg-mat-icon: var(--gray900);
+  --bg-mat-icon-hover: var(--gray600);
+  --cl-mat-icon-hover: var(--gray100);
+  --bg-default-page: var(--gray100);
+  --cl-default-page-text: var(--gray900);
+  --bg-footer: var(--gray200);
+  --cl-footer-text: var(--gray900);
+
+  //card box shadow
+  --cl-box_shadow-1: rgba(0, 0, 0, .02);
+  --cl-box_shadow-2: rgba(0, 0, 0, .05);
+  --cl-box_shadow-3: rgba(0, 0, 0, .08);
+
+  //global colors
+  --primary-color: var(--yellow500);
+
+  // navbar
+  --bg-navbar-modules: var(--gray100);
+  --cl-navbar-modules: var(--gray900);
+  --bg-hv-navbar-modules: var(--gray300);
+  --cl-hv-navbar-modules: var(--gray900);
+}
+
+
+.primary-border-color {
+  border-color: var(--primary-color) !important;
+}

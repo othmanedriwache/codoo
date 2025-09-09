@@ -1,0 +1,75 @@
+<div class="grid">
+  <div class="col-12">
+
+    <H3> {{'GLOBAL.SECTION' | translate}}  <span> {{this.selectedSectionStructure}}</span></H3>
+
+    <p-table
+      #dt
+      [globalFilterFields]="['key','value']"
+      [paginator]="true"
+      [rowsPerPageOptions]="[10,25,50, { showAll: 'All' }]"
+      [rows]="10"
+      [totalRecords]="datatableData.length"
+      [value]="datatableData"
+      dataKey="key"
+      editMode="row">
+      <ng-template pTemplate="caption">
+        <div style="text-align: right">
+          <i class="pi pi-search" style="margin:4px 4px 0 0"></i>
+          <input (input)="dt.filterGlobal($any($event.target).value, 'contains')" pInputText
+                 placeholder="{{'GLOBAL.SEARCH' | translate}}"
+                 style="width:auto"
+                 type="text">
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width:33%">{{'GLOBAL.KEY' | translate}}</th>
+          <th style="width:33%">{{'GLOBAL.VALUE' | translate}}</th>
+          <th style="width:33%">{{'GLOBAL.ACTION' | translate}}</th>
+        </tr>
+      </ng-template>
+
+      <ng-template let-editing="editing" let-ri="rowIndex" let-rowData pTemplate="body">
+        <tr [pEditableRow]="rowData">
+          <td>
+            {{rowData["key"]}}
+          </td>
+          <td [pEditableColumn]="rowData.value" pEditableColumnField="code">
+            <p-cellEditor s>
+              <ng-template pTemplate="input">
+                <textarea [(ngModel)]="rowData.value" pInputTextarea style="width :100%!important;"></textarea>
+              </ng-template>
+              <ng-template pTemplate="output">
+                {{rowData.value}}
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td style="text-align:center">
+            <button (click)="onRowEditInit(rowData,ri)" *ngIf="!editing" class="p-button-rounded p-button-text"
+                    icon="pi pi-pencil" pButton pInitEditableRow
+                    pRipple type="button"></button>
+            <button (click)="onRowEditSave(rowData,ri)" *ngIf="editing"
+                    class="p-button-rounded p-button-text p-button-success mr-2" icon="pi pi-check" pButton
+                    pCancelEditableRow
+                    pRipple
+                    type="button"></button>
+            <button (click)="onRowEditCancel(rowData, ri)" *ngIf="editing"
+                    class="p-button-rounded p-button-text p-button-danger" icon="pi pi-times" pButton pCancelEditableRow
+                    pRipple
+                    type="button"></button>
+            <button (click)="copySelectedPhrase(rowData.key)" *ngIf="!editing"
+                    class="p-button-rounded p-button-text p-button-info" icon="pi pi-copy" pButton
+                    pRipple
+                    type="button"></button>
+            <button (click)="deletePhrase(rowData.key, ri)" *ngIf="!editing"
+                    class="p-button-rounded p-button-text p-button-danger" icon="pi pi-trash" pButton
+                    pRipple
+                    type="button"></button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

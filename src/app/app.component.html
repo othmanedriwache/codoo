@@ -1,0 +1,7 @@
+<div [class]="[_GrayBackground$ | async ,_sidebarStatus$ | async ,_themeColor$ | async]" id="app-root">
+  <router-outlet></router-outlet>
+</div>
+<p-toast [position]="toasterDirection" [showTransformOptions]="'translateX(100%)'"></p-toast>
+
+<app-loader *ngIf="loaderService.isLoading | async"></app-loader>
+

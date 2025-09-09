@@ -1,0 +1,87 @@
+<div [ngStyle]="{'display': (selectedIcon) ? 'block' : 'none'}">
+  <div class="flex card-container overflow-hidden">
+    <div class="flex-none display-text-center" style="font-size: 18px ;  height: 40px!important"
+         translate="GLOBAL.ICON_CODE"></div>
+    <div class="flex-grow-1"></div>
+    <div class="flex-none ">
+      <button (click)="copySelectedIconCode()" [class]="buttonCopyCollors" class="p-button-secondary" pButton
+              style="border-color: inherit" translate="GLOBAL.COPY" type="button">
+      </button>
+    </div>
+  </div>
+  <div
+    #editor
+    style="width: 100%;height: 40px;  border: 2px solid #f8f9fa;  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);">
+  </div>
+</div>
+
+<h2 translate="GLOBAL.ICONS">
+  <button (click)="showDialog()" class="p-button-raised p-button-rounded ml-2 mr-2" icon="pi pi-info" pButton
+          type="button"></button>
+</h2>
+
+<div class="grid">
+  <div class="col-12 md:col-6  sm:col-12">
+    <div class="p-inputgroup ">
+      <span class="p-inputgroup-addon"><i class="pi pi-search "></i></span>
+      <input (input)="filterIcons($event)" [attr.autocomplete]="'off'" pInputText
+             placeholder="{{'GLOBAL.SEARCH_AN_ICON' | translate}}"
+             type="text">
+    </div>
+  </div>
+  <div class="col-12 md:col-3  sm:col-6 grid">
+    <div class="col-4">
+      <span class="display-text-center"
+            style="font-size: 18px" translate="GLOBAL.SIZE"> </span>
+    </div>
+    <div class="col-8">
+      <p-dropdown (ngModelChange)="onIconSizeChange()" [(ngModel)]="iconSize" [options]="iconSizes"
+                  [style]="{'width':'100%'}"></p-dropdown>
+    </div>
+
+  </div>
+  <div class="col-12 md:col-3 sm:col-6  grid">
+    <div class="col-4">
+      <span class="display-text-center"
+            style="font-size: 18px" translate="GLOBAL.DISPLAY"></span>
+    </div>
+    <div class="col-8">
+      <p-dropdown (ngModelChange)="updateDisplayIcons($event)" [(ngModel)]="maxDisplayIcons" [options]="MaxDisplay"
+                  [style]="{'width':'100%'}"></p-dropdown>
+    </div>
+  </div>
+</div>
+
+<div class="flex col-12 flex-wrap card-container">
+  <ng-container *ngFor="let icon of displayIcons">
+
+    <div (click)="selectIcon(icon)"
+         [class.primary-border-color]="selectedIcon === icon"
+         class="flex align-items-center  surface-overlay border-1 mt-2
+              justify-content-center ml-2 px-5 py-3 h-8rem w-8rem
+               border-300 border-round cursor-pointer text-900">
+      <mat-icon [inlineSVG]="'./assets'+ icon.path "
+                [ngClass]="'icon-size-' + iconSize"
+                class='m-1'></mat-icon>
+      <div class="text-sm text-center break-all text-secondary">{{icon.name}}</div>
+    </div>
+
+  </ng-container>
+</div>
+
+<p-dialog [(visible)]="display" header="Description" position="top">
+  <h3> What this page for ?:</h3>
+  <p>
+    if u want to use some svg in your pages or even in the sidebar to to do <br>
+    some changes of the image or size then this will help you to do it
+  </p>
+
+  <h3> How can you add your own svg ?:</h3>
+  <p>
+    How can you add your own svg ?: <br>
+    1- Add your svg to src/assets/icons (YOU CAN CREATE YOUR OWN FOLDER ) <br>
+    2- Install PYTHON IN YOUR PC <br>
+    3- GO TO src/app/data/icons then in Your terminal (CMD) execute this commend : python generatePath.py <br>
+    4- this script will refresh all svg paths so u can use them later
+  </p>
+</p-dialog>

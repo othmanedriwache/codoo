@@ -1,0 +1,20 @@
+<div class="mx-1">
+  <ng-container
+    [ngTemplateOutlet]='(themeColor == "theme-main" )?mainTheme:(themeColor== "theme-dark" )?darkTheme:lightTheme'>
+  </ng-container>
+</div>
+
+<ng-template #darkTheme>
+  <mat-icon (click)="setTheme('theme-main')" [inlineSVG]="'./assets/icons/heroicons/solid/lightning-bolt.svg'"
+            class="mat-icon-button"></mat-icon>
+</ng-template>
+
+<ng-template #lightTheme>
+  <mat-icon (click)="setTheme('theme-dark')" [inlineSVG]="'./assets/icons/heroicons/outline/moon.svg'"
+            class="mat-icon-button"></mat-icon>
+</ng-template>
+
+<ng-template #mainTheme>
+  <mat-icon (click)="setTheme('theme-light')" [inlineSVG]="'./assets/icons/heroicons/outline/sun.svg'"
+            class="mat-icon-button"></mat-icon>
+</ng-template>

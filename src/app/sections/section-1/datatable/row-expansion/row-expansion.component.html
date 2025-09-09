@@ -1,0 +1,89 @@
+<div class="content-section implementation">
+  <div class="card">
+    <p-table [tableStyle]="{'min-width': '60rem'}" [value]="products" dataKey="name" id="tableRefresh">
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 5rem"></th>
+          <th pSortableColumn="name">{{'GLOBAL.NAME' | translate}}
+            <p-sortIcon field="name"></p-sortIcon>
+          </th>
+          <th>{{'GLOBAL.IMAGE' | translate}}</th>
+          <th pSortableColumn="price">{{'GLOBAL.PRICE' | translate}}
+            <p-sortIcon field="price"></p-sortIcon>
+          </th>
+          <th pSortableColumn="category">{{'GLOBAL.CATEGORY' | translate}}
+            <p-sortIcon field="category"></p-sortIcon>
+          </th>
+          <th pSortableColumn="rating">{{'GLOBAL.REVIEWS' | translate}}
+            <p-sortIcon field="rating"></p-sortIcon>
+          </th>
+          <th pSortableColumn="inventoryStatus">{{'GLOBAL.STATUS' | translate}}
+            <p-sortIcon field="inventoryStatus"></p-sortIcon>
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template let-expanded="expanded" let-product pTemplate="body">
+        <tr>
+          <td>
+            <button [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" [pRowToggler]="product"
+                    class="p-button-text p-button-rounded p-button-plain" pButton
+                    pRipple
+                    type="button"></button>
+          </td>
+          <td>{{product.name}}</td>
+          <td><img [alt]="product.name"
+                   [src]="'https://primefaces.org/cdn/primeng/images/demo/product/' + product.image" class="shadow-4"
+                   width="100"/></td>
+          <td>{{product.price | currency:'USD'}}</td>
+          <td>{{product.category}}</td>
+          <td>
+            <p-rating [cancel]="false" [ngModel]="product.rating" [readonly]="true"></p-rating>
+          </td>
+          <td><span
+            [class]="'product-badge status-' + product.inventoryStatus.toLowerCase()">{{product.inventoryStatus}}</span>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template let-product pTemplate="rowexpansion">
+        <tr>
+          <td colspan="7">
+            <div class="p-3">
+              <p-table [value]="product.subProduct" dataKey="id">
+                <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="id">{{'GLOBAL.ID' | translate}}
+            <p-sortIcon field="price"></p-sortIcon>
+          </th>
+          <th pSortableColumn="customer">{{'GLOBAL.IMAGE' | translate}}
+            <p-sortIcon field="customer"></p-sortIcon>
+          </th>
+          <th pSortableColumn="date">{{'GLOBAL.QUANTITY' | translate}}
+            <p-sortIcon field="date"></p-sortIcon>
+          </th>
+          <th pSortableColumn="amount">{{'GLOBAL.DESCRIPTION' | translate}}
+            <p-sortIcon field="amount"></p-sortIcon>
+          </th>
+          <th pSortableColumn="status">{{'GLOBAL.RATING' | translate}}
+            <p-sortIcon field="status"></p-sortIcon>
+          </th>
+          <th style="width: 4rem"></th>
+        </tr>
+      </ng-template>
+      <ng-template let-order pTemplate="body">
+        <tr>
+          <td>{{order.id}}</td>
+          <td><img [alt]="order.name" [src]="'https://primefaces.org/cdn/primeng/images/demo/product/' + order.image"
+                   class="shadow-4" width="100"/></td>
+          <td>{{order.quantity}}</td>
+          <td>{{order.description}}</td>
+          <td>{{order.rating}}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+  </td>
+  </tr>
+  </ng-template>
+  </p-table>
+</div>
+</div>

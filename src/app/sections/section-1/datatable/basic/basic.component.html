@@ -1,0 +1,22 @@
+<div class="content-section implementation">
+  <div class="card">
+    <p-table [tableStyle]="{'min-width': '50rem'}" [value]="products" id="tableRefresh">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>{{'GLOBAL.CODE' | translate}}</th>
+          <th>{{'GLOBAL.NAME' | translate}}</th>
+          <th>{{'GLOBAL.CATEGORY' | translate}}</th>
+          <th>{{'GLOBAL.QUANTITY' | translate}}</th>
+        </tr>
+      </ng-template>
+      <ng-template let-product pTemplate="body">
+        <tr>
+          <td>{{product.code}}</td>
+          <td>{{product.name}}</td>
+          <td>{{product.category}}</td>
+          <td>{{product.quantity}}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

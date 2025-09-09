@@ -1,0 +1,91 @@
+<div class="p-fluid grid p-formgrid">
+
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="basic">{{'GLOBAL.BASIC' | translate}}</label>
+    <p-calendar [(ngModel)]="date1" inputId="basic"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="spanish">{{'GLOBAL.SPANISH' | translate}}</label>
+    <p-calendar [(ngModel)]="date2" [locale]="es" dateFormat="dd/mm/yy" inputId="spanish"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="icon">{{'GLOBAL.ICON' | translate}}</label>
+    <p-calendar [(ngModel)]="date3" [showIcon]="true" inputId="icon"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="min-max">{{'GLOBAL.MIN' | translate}} - {{'GLOBAL.MAX' | translate}}</label>
+    <p-calendar [(ngModel)]="date4" [maxDate]="maxDate" [minDate]="minDate" [readonlyInput]="true"
+                inputId="min-max"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="disabledays">{{'GLOBAL.DISABLE_DAYS' | translate}}</label>
+    <p-calendar [(ngModel)]="date5" [disabledDates]="invalidDates" [disabledDays]="[0,6]" [readonlyInput]="true"
+                inputId="disabledays"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="navigators">{{'GLOBAL.NAVIGATORS' | translate}}</label>
+    <p-calendar [(ngModel)]="date6" [monthNavigator]="true" [yearNavigator]="true" inputId="navigators"
+                yearRange="2000:2030"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="time">{{'GLOBAL.TIME' | translate}}</label>
+    <p-calendar [(ngModel)]="date7" [showTime]="true" inputId="time"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="timeonly">{{'GLOBAL.TIME_ONLY' | translate}}</label>
+    <p-calendar [(ngModel)]="date8" [timeOnly]="true" inputId="timeonly"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="multiple">{{'GLOBAL.MULTIPLE' | translate}}</label>
+    <p-calendar [(ngModel)]="dates" [readonlyInput]="true" inputId="multiple" selectionMode="multiple"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="range">{{'GLOBAL.RANGE' | translate}}</label>
+    <p-calendar [(ngModel)]="rangeDates" [readonlyInput]="true" inputId="range" selectionMode="range"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="buttonbar">{{'GLOBAL.BUTTON_BAR' | translate}}</label>
+    <p-calendar [(ngModel)]="date9" inputId="buttonbar"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="template">{{'GLOBAL.TEMPLATE' | translate}}</label>
+    <p-calendar [(ngModel)]="date10" inputId="template">
+      <ng-template let-date pTemplate="date">
+        <span [ngStyle]="{backgroundColor: (date.day < 21 && date.day > 10) ? '#81C784' : 'inherit'}"
+              style="border-radius:50%; padding: .25em; width: 2em; height: 2em; display:block">{{date.day}}</span>
+      </ng-template>
+    </p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="multiplemonths">{{'GLOBAL.MULTIPLE_MONTHS' | translate}}</label>
+    <p-calendar [(ngModel)]="date11" [numberOfMonths]="3" inputId="multiplemonths"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="monthpicker">{{'GLOBAL.MONTH_PICKER' | translate}}</label>
+    <p-calendar [(ngModel)]="date12" [readonlyInput]="true" [yearNavigator]="true" dateFormat="mm/yy"
+                inputId="monthpicker"
+                view="month" yearRange="2000:2030"></p-calendar>
+  </div>
+
+  <div class="p-field col-12 md:col-6 p-md-4">
+    <label for="touchui">{{'GLOBAL.TOUCH_UI' | translate}}</label>
+    <p-calendar [(ngModel)]="date13" [readonlyInput]="true" [touchUI]="true" inputId="touchui"></p-calendar>
+  </div>
+</div>
+
+<h5>{{'GLOBAL.INLINE' | translate}}</h5>
+<p-calendar [(ngModel)]="date14" [inline]="true" [showWeek]="true"></p-calendar>

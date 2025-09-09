@@ -1,0 +1,47 @@
+.navbar_modules {
+
+  .menu {
+    position: absolute;
+    top: 60px;
+    padding-top: 6px;
+    padding-bottom: 2px;
+    transition: 0.5s;
+    visibility: hidden;
+    opacity: 0;
+
+    &.active {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  .menu .card {
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1.6;
+    box-shadow: none !important;
+
+    .item {
+      border-style: solid;
+      border-width: 0;
+      border-color: var(--cl-navbar-border-color);
+      padding: 0 !important;
+      margin: 0 !important;
+
+      background-color: var(--bg-navbar-modules) !important;
+      color: var(--cl-navbar-modules) !important;
+
+      &:hover {
+        background-color: var(--bg-hv-navbar-modules) !important;
+        color: var(--cl-hv-navbar-modules) !important;
+      }
+    }
+  }
+}
+
+.centre_element {
+  display: flex;
+  justify-content: center;
+}
+
+@import "modules_dir";

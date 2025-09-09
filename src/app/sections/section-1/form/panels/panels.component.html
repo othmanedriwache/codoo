@@ -1,0 +1,122 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="card">
+      <h5 translate="SECTION_1.COMPONENTS.PANELS.TOOLBAR"></h5>
+      <p-toolbar>
+        <div class="p-toolbar-group-left flex flex-wrap">
+          <button class="mr-2" icon="pi pi-plus" label="{{'GLOBAL.NEW' | translate}}" pButton type="button"></button>
+          <button class="p-button-secondary mr-2" icon="pi pi-folder-open" label="{{'GLOBAL.OPEN' | translate}}" pButton
+                  type="button"></button>
+
+          <i class="pi pi-bars p-toolbar-separator"></i>
+
+          <button class="p-button-success mr-2" icon="pi pi-check" pButton type="button"></button>
+          <button class="p-button-warning mr-2" icon="pi pi-trash" pButton type="button"></button>
+          <button class="p-button-danger" icon="pi pi-print" pButton type="button"></button>
+        </div>
+
+        <div class="p-toolbar-group-right">
+          <p-splitButton [model]="items" icon="pi pi-check" label="{{'GLOBAL.OPTION' | translate}}"></p-splitButton>
+        </div>
+      </p-toolbar>
+    </div>
+  </div>
+
+  <div class="col-12 md:col-6">
+    <div class="card">
+      <h5 translate="SECTION_1.COMPONENTS.PANELS.ACCORDION_PANEL"></h5>
+      <p-accordion>
+        <p-accordionTab [selected]="true" class="line-height-3 m-0" header="{{'GLOBAL.HEADER' | translate}} I"><span
+          translate="GLOBAL.LOREM"></span>
+        </p-accordionTab>
+        <p-accordionTab class="line-height-3 m-0" header="{{'GLOBAL.HEADER' | translate}} II"><span
+          translate="GLOBAL.LOREM"></span>
+        </p-accordionTab>
+        <p-accordionTab class="line-height-3 m-0" header="{{'GLOBAL.HEADER' | translate}} III"><span
+          translate="GLOBAL.LOREM"></span>
+        </p-accordionTab>
+      </p-accordion>
+    </div>
+
+    <div class="card">
+      <h5 translate="SECTION_1.COMPONENTS.PANELS.TAB_VIEW"></h5>
+      <p-tabView orientation="left">
+        <p-tabPanel class="line-height-3 m-0" header="{{'GLOBAL.HEADER' | translate}} I"><span
+          translate="GLOBAL.LOREM"></span>
+        </p-tabPanel>
+        <p-tabPanel class="line-height-3 m-0" header="{{'GLOBAL.HEADER' | translate}} II"><span
+          translate="GLOBAL.LOREM"></span>
+        </p-tabPanel>
+        <p-tabPanel class="line-height-3 m-0" header="{{'GLOBAL.HEADER' | translate}} III"><span
+          translate="GLOBAL.LOREM"></span>
+        </p-tabPanel>
+      </p-tabView>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card">
+      <h5 translate="SECTION_1.COMPONENTS.PANELS.DIVIDER"></h5>
+      <div class="grid">
+        <div class="col-12 md:col-5 flex align-items-center justify-content-center">
+          <div class="p-fluid">
+            <div class="field">
+              <label for="username" translate="SECTION_1.COMPONENTS.PANELS.USERNAME"></label>
+              <input id="username" pInputText type="text"/>
+            </div>
+            <div class="field">
+              <label for="password" translate="SECTION_1.COMPONENTS.PANELS.PASSWORD"></label>
+              <input id="password" pInputText type="password"/>
+            </div>
+            <p-button class="mt-2" label="{{'GLOBAL.LOGIN' | translate}}"></p-button>
+          </div>
+        </div>
+        <div class="col-12 md:col-2">
+          <p-divider layout="vertical">
+            <b translate="GLOBAL.OR"></b>
+          </p-divider>
+        </div>
+        <div class="col-12 md:col-5 align-items-center justify-content-center">
+          <p class="line-height-3 m-0"><span translate="GLOBAL.LOREM"></span></p>
+
+          <p-divider align="center" layout="horizontal">
+            <span class="p-tag" translate="GLOBAL.BADGE"></span>
+          </p-divider>
+
+          <p class="line-height-3 m-0"><span translate="GLOBAL.LOREM"></span></p>
+
+          <p-divider align="right">
+            <p-button icon="pi pi-search" label="{{'SECTION_1.COMPONENTS.PANELS.BUTTON' | translate}}"
+                      styleClass="p-button-outlined"></p-button>
+          </p-divider>
+
+          <p class="line-height-3 m-0"><span translate="GLOBAL.LOREM"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card">
+      <h5 translate="SECTION_1.COMPONENTS.PANELS.SPLITTER"></h5>
+      <p-splitter [minSizes]="[10,0]" [panelStyle]="{'overflow': 'scroll'}" [style]="{'height': '300px'}"
+                  styleClass="mb-5">
+        <ng-template pTemplate>
+          <p class="col m-3"><span translate="GLOBAL.LOREM"></span></p>
+        </ng-template>
+        <ng-template pTemplate>
+          <p-splitter [minSizes]="[10,10]" [panelSizes]="[30,70]" [style]="{'overflow':'scroll'}" layout="vertical">
+            <ng-template class="col-12 md:col-6" pTemplate>
+              <p class=" m-3"><span translate="GLOBAL.LOREM"></span>
+              </p>
+            </ng-template>
+            <ng-template class="col-12 md:col-6" pTemplate>
+              <p class=" m-3"><span translate="GLOBAL.LOREM"></span>
+              </p>
+            </ng-template>
+          </p-splitter>
+        </ng-template>
+      </p-splitter>
+    </div>
+  </div>
+</div>

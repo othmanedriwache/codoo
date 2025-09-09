@@ -1,0 +1,50 @@
+<button (click)="showManageSections()" class=" p-button-warning  m-2" pButton type="button">
+  {{'SECTION_1.TRANSLATE.MANAGE_SECTION' | translate}}
+</button>
+
+
+<p-dialog [(visible)]="displayManegeSection" [style]="{minWidth: '50vw'}"
+          header="{{'GLOBAL.SECTION_LIST' | translate}}">
+
+  <div style="margin-bottom: 1rem">
+    <button (click)="expandAll()" class="m-1" label="{{'GLOBAL.EXPAND_ALL' | translate}}" pButton
+            type="button"></button>
+    <button (click)="collapseAll()" class="m-1" label="{{'GLOBAL.COLLAPSE_ALL' | translate}}" pButton
+            type="button"></button>
+    <button (click)="addSectionWithoutParent()" class=" p-button-success m-1"
+            label="{{'GLOBAL.ADD_SECTION_WITHOUT_PARENT' | translate}}"
+            pButton
+            type="button"></button>
+  </div>
+  <p-tree
+    (onNodeSelect)="onNodeAddSelect($event)"
+    [value]="sections"
+    selectionMode="single">
+  </p-tree>
+</p-dialog>
+
+
+<p-dialog [(visible)]="displayManegeSectionKeyAddOrDelete" [style]="{width: '50vw'}">
+
+  <p-tabView orientation="center">
+    <p-tabPanel class="line-height-3 m-0" header="Add Section ">
+      <label>{{'GLOBAL.PLEASE_ENTER_SOME_DATA' | translate}}</label>
+      <input [(ngModel)]="sectionKey" class=" ml-2 mr-2" pInputText type="text">
+      <button (click)="addSection()" class=" p-button-success ml-2 mr-2" pButton
+              type="button">   {{'SECTION_1.TRANSLATE.ADD_SECTION' | translate}}</button>
+      <div *ngIf="warning" class="card">
+        {{'SECTION_1.TRANSLATE.ADD_SECTION_WARNING' | translate}}
+      </div>
+    </p-tabPanel>
+    <p-tabPanel *ngIf="manageSelectedNode!= undefined" class="line-height-3 m-0" header="Delete Delete">
+      <button (click)="deleteSection()" class=" p-button-danger ml-2 mr-2" pButton
+              type="button">    {{'SECTION_1.TRANSLATE.DELETE_SECTION' | translate}}
+      </button>
+      <div *ngIf="warning" class="card">
+        {{'SECTION_1.TRANSLATE.DELETE_SECTION_WARNING' | translate}}
+      </div>
+    </p-tabPanel>
+  </p-tabView>
+
+
+</p-dialog>

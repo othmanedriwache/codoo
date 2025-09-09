@@ -1,0 +1,15 @@
+<div class="field ">
+  <label translate="GLOBAL.LANGUAGE"></label>
+  <p-dropdown (onChange)='selectLanguage()' [(ngModel)]="language" [autoDisplayFirst]="false" [options]="langs"
+              [style]="{'width':'100%'}" class="mt-2 mb-4 ml-2 mr-2" id="dropdown" ngDefaultControl
+              optionLabel="name" optionLabel="name"
+              optionValue="lang"
+  ></p-dropdown>
+</div>
+
+
+<div class="field m-1">
+  <label> {{'GLOBAL.LOADER' | translate}}</label><br>
+  <button (click)="updateLoaderStatus()" class=" ml-2 mr-2" pButton
+          type="button"> {{'GLOBAL.LOADER' | translate}}</button>
+</div>

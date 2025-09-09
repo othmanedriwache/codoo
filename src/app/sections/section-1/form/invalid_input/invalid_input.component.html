@@ -1,0 +1,63 @@
+<div class="card">
+  <h5 translate="SECTION_1.COMPONENTS.INVALID_INPUT.INVALID_STATE"></h5>
+  <div class="grid p-fluid">
+    <div class="col-12 md:col-6">
+      <div class="field mt-3">
+        <label for="inputtext" translate="SECTION_1.COMPONENTS.INVALID_INPUT.INPUT_TEXT"></label>
+        <input class="ng-invalid ng-dirty" id="inputtext" pInputText type="text">
+      </div>
+      <div class="field">
+        <label translate="SECTION_1.COMPONENTS.INVALID_INPUT.AUTO_COMPLETE"></label>
+        <p-autoComplete (completeMethod)="searchCountry($event)" [(ngModel)]="value1" [suggestions]="filteredCountries"
+                        class="ng-invalid ng-dirty"
+                        field="name" id="autocomplete"
+                        ngDefaultControl></p-autoComplete>
+
+      </div>
+      <div class="field">
+        <label translate="SECTION_1.COMPONENTS.INVALID_INPUT.CALENDER"></label>
+        <p-calendar [(ngModel)]="value2" [showIcon]="true" class="ng-invalid ng-dirty" id="calendar"
+                    ngDefaultControl></p-calendar>
+      </div>
+      <div class="field">
+        <label translate="SECTION_1.COMPONENTS.INVALID_INPUT.CHIPS"></label>
+        <p-chips [(ngModel)]="value3" class="ng-invalid ng-dirty" id="chips" ngDefaultControl></p-chips>
+      </div>
+      <div class="field">
+        <label translate="SECTION_1.COMPONENTS.INVALID_INPUT.PASSWORD"></label>
+        <p-password [(ngModel)]="value8" class="ng-invalid ng-dirty" ngDefaultControl></p-password>
+      </div>
+    </div>
+
+    <div class="col-12 md:col-6">
+      <div class="field mt-3">
+        <label translate="SECTION_1.COMPONENTS.INVALID_INPUT.INPUT_MASK"></label>
+        <p-inputMask [(ngModel)]="value5" class="ng-invalid ng-dirty" id="inputmask" mask="99/99/9999"
+                     ngDefaultControl></p-inputMask>
+      </div>
+      <div class="field">
+        <label translate="SECTION_1.COMPONENTS.INVALID_INPUT.INPUT_NUMBER"></label>
+        <p-inputNumber [(ngModel)]="value6" class="ng-invalid ng-dirty" id="inputnumber"
+                       ngDefaultControl></p-inputNumber>
+      </div>
+      <div class="field">
+        <label translate="SECTION_1.COMPONENTS.INVALID_INPUT.DROPDOWN"></label>
+        <p-dropdown [(ngModel)]="value9" [autoDisplayFirst]="false" [options]="cities" class="ng-invalid ng-dirty"
+                    id="dropdown"
+                    ngDefaultControl optionLabel="name"></p-dropdown>
+      </div>
+      <div class="field">
+        <label translate="SECTION_1.COMPONENTS.INVALID_INPUT.MULTISELECT"></label>
+        <p-multiSelect [(ngModel)]="value10" [filter]="false" [options]="cities" class="ng-invalid ng-dirty"
+                       id="multiselect"
+                       ngDefaultControl optionLabel="name"></p-multiSelect>
+      </div>
+      <div class="field">
+        <label for="textarea" translate="SECTION_1.COMPONENTS.INVALID_INPUT.TEXTAREA"></label>
+        <textarea [(ngModel)]="value4" class="ng-invalid ng-dirty" cols="30" id="textarea" ngDefaultControl
+                  pInputTextarea
+                  rows="3"></textarea>
+      </div>
+    </div>
+  </div>
+</div>

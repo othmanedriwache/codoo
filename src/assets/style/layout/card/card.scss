@@ -1,0 +1,26 @@
+.card {
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  box-shadow: 0px 3px 5px var(--cl-box_shadow-1), 0px 0px 2px var(--cl-box_shadow-2), 0px 1px 4px var(--cl-box_shadow-3) !important;
+}
+
+.card .title {
+  margin-top: 1px;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.card .p-breadcrumb {
+  padding-top: 0 !important;
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding-bottom: 8px !important;
+}
+
+.default-page .card:nth-of-type(1) {
+  background-color: var(--bg-default-page) !important;
+}
+
+

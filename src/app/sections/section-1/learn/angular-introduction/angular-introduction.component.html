@@ -1,0 +1,55 @@
+<h2> Core - Directives - Pipe</h2>
+<div class="grid p-fluid">
+  <ng-container
+    *ngFor="let menu of learStructure">
+
+    <ng-container
+      [ngTemplateOutletContext]="{data:menu}"
+      [ngTemplateOutlet]='(menu.type == "title" )?title:(menu.type == "description" )?description:(menu.type == "codeTypeA" )?codeTypeA:codeTypeB'>
+    </ng-container>
+  </ng-container>
+</div>
+
+
+<ng-template #title
+             let-data="data">
+  <h3 class="mt-1 mb-1"> {{data.content}} </h3>
+</ng-template>
+
+<ng-template #description
+             let-data="data">
+
+  <div class="col-12 ">
+    <p class="mt-1 mb-1">{{data.content}}</p>
+  </div>
+</ng-template>
+
+<ng-template #codeTypeA
+             let-data="data">
+  <div class="col-12 ">
+    <ng-container [ngTemplateOutletContext]="{data:data}"
+                  [ngTemplateOutlet]='TempCodeViewer'>
+    </ng-container>
+
+  </div>
+</ng-template>
+
+<ng-template #codeTypeB
+             let-data="data">
+  <div class="col-12 md:col-6">
+    <ng-container [ngTemplateOutletContext]="{data:data.codeA }"
+                  [ngTemplateOutlet]='TempCodeViewer'>
+    </ng-container>
+  </div>
+  <div class="col-12 md:col-6">
+    <ng-container [ngTemplateOutletContext]="{data:data.codeB}"
+                  [ngTemplateOutlet]='TempCodeViewer'>
+    </ng-container>
+  </div>
+</ng-template>
+
+<ng-template #TempCodeViewer
+             let-data="data">
+  <h5 class="mt-1 mb-1"> {{data.title}} </h5>
+  <code-viewer [code]="data.code" [copy]="copy" style="width: 100%;"></code-viewer>
+</ng-template>

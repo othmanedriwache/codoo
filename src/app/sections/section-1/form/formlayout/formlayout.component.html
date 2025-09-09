@@ -1,0 +1,114 @@
+<div class="grid">
+  <div class="col-12 md:col-6">
+    <div class="card p-fluid">
+      <h5 translate="SECTION_1.COMPONENTS.LAYOUT.VERTICAL"></h5>
+      <div class="field">
+        <label htmlFor="name1" translate="GLOBAL.NAME"></label>
+        <input id="name1" pInputText type="text"/>
+      </div>
+      <div class="field">
+        <label htmlFor="email1" translate="GLOBAL.EMAIL"></label>
+        <input id="email1" pInputText type="text"/>
+      </div>
+      <div class="field">
+        <label htmlFor="age1" translate="GLOBAL.AGE"></label>
+        <input id="age1" pInputText type="text"/>
+      </div>
+
+    </div>
+
+    <div class="card p-fluid">
+      <h5 translate="SECTION_1.COMPONENTS.LAYOUT.VERTICAL_GRID"></h5>
+      <div class="p-formgrid grid">
+        <div class="field col">
+          <label htmlFor="name2" translate="GLOBAL.NAME"></label>
+          <input id="name2" pInputText type="text"/>
+        </div>
+        <div class="field col">
+          <label htmlFor="email2" translate="GLOBAL.EMAIL"></label>
+          <input id="email2" pInputText type="text"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 md:col-6">
+    <div class="card p-fluid">
+      <h5 translate="SECTION_1.COMPONENTS.LAYOUT.HORIZONTAL"></h5>
+      <div class="field grid">
+        <label class="col-12 mb-2 md:col-2 md:mb-0" htmlFor="name3" translate="GLOBAL.NAME"></label>
+        <div class="col-12 md:col-10">
+          <input id="name3" pInputText type="text"/>
+        </div>
+      </div>
+      <div class="field grid">
+        <label class="col-12 mb-2 md:col-2 md:mb-0" htmlFor="email3" translate="GLOBAL.EMAIL"></label>
+        <div class="col-12 md:col-10">
+          <input id="email3" pInputText type="text"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-fluid">
+      <h5 translate="SECTION_1.COMPONENTS.LAYOUT.INLINE"></h5>
+      <div class="formgroup-inline">
+        <div class="field">
+
+          <label class="p-sr-only" htmlFor="firstname1"
+                 translate="SECTION_1.COMPONENTS.LAYOUT.FIRSTNAME"></label>
+          <input id="firstname1" pInputText placeholder="{{'SECTION_1.COMPONENTS.LAYOUT.FIRSTNAME' | translate}}"
+                 type="text"/>
+
+        </div>
+        <div class="field">
+          <label class="p-sr-only" htmlFor="lastname1"
+                 translate="SECTION_1.COMPONENTS.LAYOUT.LASTNAME"></label>
+          <input id="lastname1" pInputText placeholder="{{'SECTION_1.COMPONENTS.LAYOUT.LASTNAME' | translate}}"
+                 type="text"/>
+        </div>
+        <button label="{{'GLOBAL.SUBMIT' | translate}}" pButton></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h5 translate="SECTION_1.COMPONENTS.LAYOUT.HELP_TEXT"></h5>
+      <div class="field p-fluid">
+        <label htmlFor="username" translate="SECTION_1.COMPONENTS.LAYOUT.USERNAME"></label>
+        <input id="username" pInputText type="text"/>
+        <small translate="SECTION_1.COMPONENTS.LAYOUT.ENTER_YOUR_USERNAME_TO_RESET_YOUR_PASSWORD"></small>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card">
+      <h5 translate="SECTION_1.COMPONENTS.LAYOUT.ADVANCED"></h5>
+      <div class="p-fluid p-formgrid grid">
+        <div class="field col-12 md:col-6">
+          <label htmlFor="firstname2" translate="SECTION_1.COMPONENTS.LAYOUT.FIRSTNAME"></label>
+          <input id="firstname2" pInputText type="text"/>
+        </div>
+        <div class="field col-12 md:col-6">
+          <label htmlFor="lastname2" translate="SECTION_1.COMPONENTS.LAYOUT.LASTNAME"></label>
+          <input id="lastname2" pInputText type="text"/>
+        </div>
+        <div class="field col-12">
+          <label htmlFor="address" translate="SECTION_1.COMPONENTS.LAYOUT.ADDRESS"></label>
+          <input id="address" pInputTextarea rows="4"/>
+        </div>
+        <div class="field col-12 md:col-6">
+          <label htmlFor="city" translate="SECTION_1.COMPONENTS.LAYOUT.CITY"></label>
+          <input id="city" pInputText type="text"/>
+        </div>
+        <div class="field col-12 md:col-3">
+          <label htmlFor="state" translate="SECTION_1.COMPONENTS.LAYOUT.STATE"></label>
+          <p-dropdown [options]="dropdownItems" optionLabel="name"></p-dropdown>
+        </div>
+        <div class="field col-12 md:col-3">
+          <label htmlFor="zip" translate="SECTION_1.COMPONENTS.LAYOUT.ZIP"></label>
+          <input id="zip" pInputText type="text"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

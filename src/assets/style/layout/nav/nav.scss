@@ -1,0 +1,66 @@
+@keyframes rotate {
+  50% {
+    border-image: linear-gradient(360deg,
+      #3182ce,
+      #dd6b20) 1;
+  }
+}
+
+.header-navbar {
+  clear: both;
+  padding: 0px;
+  min-height: 3.5rem;
+  max-height: 3.5rem;
+  height: 3.5rem;
+  font-family: "Montserrat", Helvetica, Arial, serif;
+  transition: .8s ease all;
+  position: absolute;
+  z-index: 200;
+  margin: 0.2rem 1.8rem 0;
+  border-radius: 0.5rem;
+  width: calc(100% - 300px);
+  border: 3px solid var(--bg-navbar);
+
+
+  .navbar-container {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  &.navbar-shadow {
+    //box-shadow: 0 2px 2px 0 var(--bg-navbar-shadow);
+  }
+
+  &.navbar-light {
+    background: var(--bg-navbar);
+  }
+}
+
+.navbar-rotate {
+  border-radius: 0.5rem;
+  border: 3px solid;
+  border-image: linear-gradient(
+      #3182ce,
+      #dd6b20) 1;
+  animation: rotate 2s ease-in infinite;
+}
+
+.navbar-size {
+  min-height: 3.1rem;
+  max-height: 3.1rem;
+}
+
+.mini-sidebar .header-navbar {
+  width: calc(100% - 135px);
+}
+
+.hide-sidebar .header-navbar,
+.show-gray-background .header-navbar {
+  width: calc(100% - 75px);
+}
+
+@import "nav_dir";
+
+@import "user/use";
+
+@import "modules/modules";

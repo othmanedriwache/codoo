@@ -1,0 +1,17 @@
+<button (click)="showSections()" class=" p-button-info  m-2" pButton
+        type="button">   {{'SECTION_1.TRANSLATE.SELECT_SECTION' | translate}}</button>
+
+<p-dialog [(visible)]="displaySections" [style]="{minWidth: '50vw'}" header="{{'GLOBAL.SELECT_SECTION' | translate}}">
+
+  <div style="margin-bottom: 1rem">
+    <button (click)="expandAll()" class="m-1" label="{{'GLOBAL.EXPAND_ALL' | translate}}" pButton
+            type="button"></button>
+    <button (click)="collapseAll()" class="m-1" label="{{'GLOBAL.COLLAPSE_ALL' | translate}}" pButton
+            type="button"></button>
+  </div>
+  <p-tree
+    (onNodeSelect)="onNodeSelect($event)"
+    [value]="sections"
+    selectionMode="single">
+  </p-tree>
+</p-dialog>

@@ -1,0 +1,29 @@
+<div class="grid p-fluid">
+
+
+  <div class="col-12 ">
+    <div><span class="p-3"> {{'GLOBAL.ALL_EVENTS' | translate}} ({{currentEvents.length}})      </span>
+      <button (click)="handleWeekendsToggle()" class="p-button-outlined"
+              label="{{'GLOBAL.WEEKENDS' | translate}}"
+              pButton
+              style="max-width: 300px"
+              type="button"></button>
+    </div>
+  </div>
+  <div class="col-12">
+    <ul>
+      <li *ngFor='let event of currentEvents' class="p-2">
+        <span class="m-1 p-1">{{event.title}}</span>
+        <span class="m-1 p-1">{{event.startStr}}</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<full-calendar *ngIf='calendarVisible' [options]='calendarOptions'>
+  <ng-template #eventContent let-arg>
+    <b>{{ arg.timeText }}</b>
+    <i>{{ arg.event.title }}</i>
+  </ng-template>
+</full-calendar>
+

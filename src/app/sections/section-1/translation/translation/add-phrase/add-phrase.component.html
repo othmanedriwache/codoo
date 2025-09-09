@@ -1,0 +1,12 @@
+<button (click)="showAddPhase()" class=" p-button-success m-2" pButton
+        type="button"> {{'SECTION_1.TRANSLATE.ADD_PHRASE' | translate}}</button>
+
+
+<p-dialog [(visible)]="displayAddPhase" [style]="{minWidth: '50vw'}"
+          header="{{'SECTION_1.TRANSLATE.ADD_PHRASE' | translate}}">
+
+  <label>{{'SECTION_1.TRANSLATE.ENTER_PHRASE_INFORMATION' | translate}}</label>
+  <input [(ngModel)]="phraseKey" class=" ml-2 mr-2" pInputText type="text">
+  <button (click)="addPhrase()" class=" ml-2 mr-2" pButton
+          type="button">{{'SECTION_1.TRANSLATE.ADD_PHRASE' | translate}}</button>
+</p-dialog>
